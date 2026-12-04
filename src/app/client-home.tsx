@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useCallback, useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import projects from "@/lib/projects";
 import type { Project } from "@/lib/types";
@@ -12,6 +12,7 @@ import CopyEmail from "@/components/CopyEmail";
 import Marquee from "@/components/Marquee";
 import ProjectModal from "@/components/ProjectModal";
 import ProjectCard from "@/components/ProjectCard";
+import Journey from "@/components/Journey";
 import { RevealText, ScrollRevealParagraph } from "@/components/RevealText";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -40,23 +41,19 @@ const skills = [
   "Vercel",
 ];
 
-const featured = projects.find((p) => p.featured) ?? projects[0];
-const others = projects.filter((p) => p !== featured);
 
 export default function ClientHome() {
   const [selected, setSelected] = useState<Project | null>(null);
   const close = useCallback(() => setSelected(null), []);
-  // Case-study order: featured first, then the grid order.
-  const order = [featured, ...others];
-  const next = selected ? order[(order.indexOf(selected) + 1) % order.length] : undefined;
+  const next = selected ? projects[(projects.indexOf(selected) + 1) % projects.length] : undefined;
 
   return (
     <main className="min-h-screen overflow-x-clip">
       <Hero />
       <SkillsMarquee />
       <Statement />
-      <Featured project={featured} onOpen={setSelected} />
-      <WorkGrid items={others} onOpen={setSelected} />
+      <Journey onOpen={setSelected} />
+      <WorkGrid items={projects} onOpen={setSelected} />
       <Closing />
       <Footer />
       <ProjectModal project={selected} next={next} onClose={close} onSelect={setSelected} />
@@ -113,7 +110,7 @@ function Hero() {
         </motion.div>
 
         <motion.a
-          href="#work"
+          href="#journey"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.3 }}
@@ -184,61 +181,6 @@ function Statement() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Featured project                                                     */
-/* ------------------------------------------------------------------ */
-
-function Featured({ project, onOpen }: { project: Project; onOpen: (p: Project) => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [0.82, 1]);
-  const radius = useTransform(scrollYProgress, [0, 1], [64, 24]);
-  const imgY = useTransform(scrollYProgress, [0, 1], ["-8%", "0%"]);
-
-  return (
-    <section id="work" className="scroll-mt-24 px-4 pb-28 md:px-10 md:pb-40">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col gap-8 px-2 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-brand">★ Featured</p>
-            <h2 className="mt-4 font-serif text-5xl leading-none md:text-8xl">
-              <RevealText inView text={project.title.split(" - ")[0]} />
-            </h2>
-            <p className="mt-4 max-w-xl text-lg text-ink/60">{project.tagline}</p>
-          </div>
-          <ul className="flex flex-wrap gap-2 md:max-w-xs md:justify-end">
-            {project.stack.map((s) => (
-              <li key={s} className="rounded-full border border-ink/15 px-3 py-1 text-sm">
-                {s}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <motion.div ref={ref} style={{ scale, borderRadius: radius }} className="relative mt-12 aspect-[4/3] w-full overflow-hidden bg-ink md:aspect-[16/9]">
-          <button type="button" data-cursor="Open" onClick={() => onOpen(project)} className="group absolute inset-0">
-            <motion.div style={{ y: imgY }} className="absolute inset-[-8%_0]">
-              <Image src={project.image} alt={project.title} fill sizes="100vw" className="object-cover object-top transition-transform duration-[1.5s] group-hover:scale-105" />
-            </motion.div>
-          </button>
-        </motion.div>
-
-        <div className="mt-8 flex flex-wrap items-center gap-4 px-2">
-          <button type="button" onClick={() => onOpen(project)} className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-paper transition-colors hover:bg-brand">
-            Read the case study
-            <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
-          {project.link !== "#" && (
-            <a href={project.link} target="_blank" rel="noopener noreferrer" className="rounded-full border border-ink/20 px-6 py-3 transition-colors hover:border-ink hover:bg-ink hover:text-paper">
-              Visit site
-            </a>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* Awwwards-style project grid                                          */
 /* ------------------------------------------------------------------ */
 
@@ -248,11 +190,11 @@ function WorkGrid({ items, onOpen }: { items: Project[]; onOpen: (p: Project) =>
   const visible = filter === "All" ? items : items.filter((p) => p.category === filter);
 
   return (
-    <section className="px-6 pb-28 md:px-10 md:pb-40">
+    <section id="work" className="scroll-mt-24 px-6 pb-28 md:px-10 md:pb-40">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-6 border-b border-ink/15 pb-6 md:flex-row md:items-end md:justify-between">
           <h2 className="font-serif text-4xl md:text-6xl">
-            <RevealText inView text="More projects" /> <span className="align-top font-sans text-base text-ink/40">({String(visible.length).padStart(2, "0")})</span>
+            <RevealText inView text="All projects" /> <span className="align-top font-sans text-base text-ink/40">({String(visible.length).padStart(2, "0")})</span>
           </h2>
           <div className="flex flex-wrap gap-2">
             {categories.map((c) => (

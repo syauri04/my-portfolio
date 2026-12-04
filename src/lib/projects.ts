@@ -3,58 +3,66 @@ import type { Project } from "./types";
 const projects: Project[] = [
   {
     title: "LSPP 306 - Tourism Professional Certification & Paperless Assessment System",
-    description: `LSPP Tiga Puluh Juni (LSPP 306) is a professional certification body (Lembaga Sertifikasi Profesi) for the tourism industry. Beyond a public website, I built a complete paperless assessment system that digitizes the entire certification process between candidates (asesi) and assessors (asesor) — no more printed forms.
+    description: `LSPP Tiga Puluh Juni (LSPP 306) is a professional certification body (Lembaga Sertifikasi Profesi) for the tourism industry. I built an end-to-end digital platform that combines a public company-profile website with a complete paperless assessment system between candidates (asesi) and assessors (asesor) — no more printed forms.
 
 📝 Key Features:
 
-Paperless Assessment – Candidates and assessors complete the whole competency assessment flow online, from application and self-assessment to evaluation and results.
-Certification Registration – Applicants sign up, choose a certification scheme and register for upcoming assessment schedules.
-Online Payments – Certification fees paid securely through the DOKU payment gateway.
-Admin Dashboard – A central dashboard for admins to manage applicants, assessors, schemes, schedules, payments and website content.
-Public Website – Certification info, event calendar, news, gallery and FAQ, available in Indonesian and English.
+Six-Stage Certification Workflow – Application submission, document verification, assessment fee payment, competency assessment, certification decision and certificate issuance — all online.
+Draw-to-Sign Digital Signatures – Signature capture embedded directly in the assessment forms, requiring sign-off from the assessee, the assessor and the institution at each stage.
+Online Payments – Assessment fees paid securely through the Xendit payment gateway.
+Role-Based Access – Separate access levels for super admin, admin and assessors.
+Admin Dashboard – A central dashboard to manage applicants, assessors, schemes, schedules, payments and website content.
+Candidate Dashboard – Candidates track their certification history and access their digital certificates.
+Public Website – About, news, events calendar, gallery, FAQ and certification schemes, available in Indonesian and English.
+
+🔒 Security First:
+Role-based authorization, audit-logged assessment stages, and secure handling of payment and personal data throughout.
 
 🔧 My Role:
 As the Fullstack Developer, I designed and built the whole platform end to end:
 
-Frontend: Built with Next.js for a fast, responsive experience for applicants, assessors and admins.
-Backend: Developed with Laravel, handling the assessment workflow, user roles, schedules and business logic.
-Payment Integration: Integrated DOKU for secure online certification payments.
+Frontend: Built with the Next.js App Router for a fast, responsive experience for candidates, assessors and admins.
+Backend: Developed with Laravel and PostgreSQL, handling the certification workflow, user roles, schedules and business logic.
+Payment Integration: Integrated Xendit for secure assessment fee payments.
 Deployment: Containerized with Docker for consistent, reliable deployment.
 
-The system turns a paper-heavy certification process into a smooth digital journey for candidates, assessors and the LSPP 306 team.`,
+The system turns a paper-heavy certification process into a smooth, secure digital journey for candidates, assessors and the LSPP 306 team.`,
     image: "/images/lspp306.png",
     tagline: "A paperless assessment system connecting tourism candidates and assessors — from sign-up to certificate.",
     role: "Fullstack Developer",
-    stack: ["Next.js", "Laravel", "DOKU", "Docker"],
+    stack: ["Next.js", "Laravel", "PostgreSQL", "Xendit", "Docker"],
     category: "Web Application",
     size: "large",
     link: "https://www.lspp306.com/id",
   },
   {
     title: "JDIH - Ministry of Agriculture Republic of Indonesia",
-    description: `JDIH (Jaringan Dokumentasi dan Informasi Hukum) is the legal documentation and information network of the Indonesian Ministry of Agriculture, managed by its Legal Bureau. The portal gives the public open access to the ministry's regulations and legal documents.
+    description: `JDIH (Jaringan Dokumentasi dan Informasi Hukum) is the legal documentation and information network of the Indonesian Ministry of Agriculture (jdih.pertanian.go.id), managed by its Legal Bureau. The repository was built to make complex, highly-related legal documents fast and easy to search and filter.
 
 ⚖️ Key Features:
 
 Regulation Search – A prominent search bar with advanced filters by regulation type, theme and year.
 Legal Document Catalog – Regulations, court rulings (Putusan), monographs and legal articles.
 Law-Making Documents – Legislative programs, drafts, academic papers, legal studies, deliberation records and analysis & evaluation.
+Contributor Dashboard – A dedicated dashboard where contributors upload the latest legal documents.
+Multi-Level Roles & Approval Workflow – Every document moves through drafting, review and approval before it is published, with permissions per role.
 Statistics & Public Service – Document statistics charts, visitor counters and a public satisfaction survey (IKM).
-Contributor Dashboard – A dedicated dashboard where contributors upload and publish the latest legal documents.
-Role-Based Access Control – Multiple user roles (such as admin and contributors), each with its own permissions for managing documents and content.
+
+🔒 Security:
+The platform was penetration-tested prior to launch.
 
 🔧 My Role:
 As the Fullstack Developer, I was responsible for building and deploying the portal:
 
-Frontend: Built with Next.js for a clean, modern and fast interface.
-Backend: Developed with Laravel to manage legal documents, categories, metadata and search, plus a multi-role access system for the admin and contributor dashboards.
+Frontend: Built with the Next.js App Router, optimised for speed and security.
+Backend: Developed with Laravel and PostgreSQL, including the multi-level role system and the drafting–review–approval workflow.
 Deployment: Containerized with Docker and deployed on a VPS server.
 
 The redesigned portal makes thousands of legal documents easier to find, with a clean, modern interface that fits the ministry's identity.`,
     image: "/images/jdih.png",
     tagline: "Making a ministry's legal documents easy to search — with a multi-role dashboard for contributors to publish them.",
     role: "Fullstack Developer",
-    stack: ["Next.js", "Laravel", "Docker", "VPS"],
+    stack: ["Next.js", "Laravel", "PostgreSQL", "Docker", "VPS"],
     category: "Web Development",
     size: "large",
     link: "https://jdih.pertanian.go.id/",
@@ -90,30 +98,60 @@ The platform gives KOLEKSI a single place to grow its community, run events and 
     link: "https://koleksi.club/",
   },
   {
+    title: "Aura Mahakam - Environmental Advocacy Platform",
+    description: `Aura Mahakam is an advocacy movement to protect the Mahakam Landscape in East Kalimantan — the last backbone of Kalimantan's biodiversity and a living space for sovereign Indigenous Peoples (Masyarakat Adat). The Mahakam river runs 931 km through the province, and the landscape is under growing pressure from extractive industries and large development projects.
+
+I built the movement's bilingual (ID/EN) platform to tell the landscape's story and turn visitors into supporters.
+
+🌿 Key Features:
+
+Storytelling – Cultural heritage, threats to the landscape, the river as a source of life, and climate justice, told through rich story pages.
+Suara Mahakam – News, articles and videos from the field.
+Get Involved – A petition to protect the Mahakam Landscape and the Mahakam Heroes program for volunteers.
+Member Login – Sign in with Google OAuth.
+Bilingual – Locale-aware navigation and content in Indonesian and English.
+
+🔧 My Role:
+As the Fullstack Developer, I owned the platform end to end:
+
+Backend: Strapi v5 headless CMS with MySQL, using dynamic zones, locale-aware content, a Strapi Blocks rich-text renderer and Google OAuth.
+Frontend: Built with the Next.js App Router, Tailwind CSS v4 and Framer Motion, using ISR/SSG for fast pages.
+UX Details: A sticky table-of-contents sidebar (IntersectionObserver), a scroll-hiding header and count-up animations.
+
+The result is a bold, fast and easy-to-manage platform that gives the Mahakam movement a strong voice online.`,
+    image: "/images/auramahakam.png",
+    tagline: "A bold, bilingual voice for protecting the Mahakam Landscape and its Indigenous communities.",
+    role: "Fullstack Developer",
+    stack: ["Next.js", "Strapi v5", "Tailwind CSS v4", "Framer Motion", "MySQL"],
+    category: "Web Development",
+    size: "large",
+    link: "https://www.auramahakam.org/",
+  },
+  {
     title: "PINTER - Integrated Investment Potential Map of Bogor Regency",
-    description: `PINTER (Peta Potensi Investasi Terpadu) is the official investment-mapping platform of DPMPTSP Kabupaten Bogor, the regency's one-stop investment and licensing office. The platform presents geospatial datasets and visual insights so local and international investors can discover regional potential quickly and easily.
+    description: `PINTER (Peta Potensi Investasi Terpadu) is a Web GIS platform for the Bogor Regency Government, run by DPMPTSP Kabupaten Bogor, the regency's one-stop investment and licensing office. It maps investment potential across districts and villages using GeoJSON-based interactive maps, so local and international investors can discover regional opportunities quickly and easily.
 
 The platform has since been revamped with a fresh, modern interface centered on an interactive map.
 
 🗺️ Key Features:
 
-Interactive Investment Map – Geospatial layers for spatial planning (Pola Ruang), strategic regional areas (Kawasan Daerah Strategis), disaster-prone areas (Kawasan Rawan Bencana) and available land (Tanah Kosong).
+Interactive Investment Map – GeoJSON layers for spatial planning (Pola Ruang), strategic regional areas (Kawasan Daerah Strategis), disaster-prone areas (Kawasan Rawan Bencana) and available land (Tanah Kosong), down to district and village level.
 Public Facility Overlays – Toggle markets, education, health, transportation, energy and other infrastructure directly on the map.
 Content Hub – About, gallery and news sections to keep investors informed.
 Multilingual – Language switcher for local and international audiences.
 
 🔧 My Role:
-As the Fullstack Developer, I handled both the frontend and backend of the revamp:
+As the Fullstack Developer, I handled the entire stack of the revamp:
 
-Backend: Powered by Strapi as a headless CMS, so the team can manage map data, news and gallery content with ease.
-Frontend: Built with Next.js for a fast, responsive interface, with an interactive map powered by Leaflet.js.
-GIS Integration: Geospatial layers and facility overlays rendered on the map for easy exploration.
+Frontend: Built with the Next.js App Router, with an interactive GeoJSON map powered by Leaflet.js.
+Backend: Powered by Strapi as a headless CMS with PostgreSQL, so the team can manage map data, news and gallery content with ease.
+Deployment: Containerised the full stack — frontend, backend and database — with Docker for deployment on a self-managed Linux server.
 
 This application helps the government present investment data in a more accessible and engaging format, supporting investors in identifying opportunities and promoting regional economic growth.`,
     image: "/images/pinter.png",
     tagline: "Mapping Bogor Regency's investment potential so opportunities are easy to spot.",
     role: "Fullstack Developer",
-    stack: ["Next.js", "Strapi", "Leaflet.js", "GIS"],
+    stack: ["Next.js", "Strapi", "PostgreSQL", "GeoJSON", "Leaflet.js", "Docker"],
     category: "Web Development",
     size: "large",
     link: "https://pinter.bogorkab.go.id/",
@@ -213,27 +251,30 @@ This project supports cultural preservation through technology, enabling users�
   },
 
   {
-    title: "DFGN - Design Factory Global",
-    description: `DFGN Website Revamp – Design Factory Global NetworkI was the Fullstack Developer for the complete revamp of the official website of DFGN (Design Factory Global Network) — a global innovation community initiated by Aalto University in Finland. The platform connects and informs a growing network of Design Factories from 25 countries around the world.
-‍
+    title: "DFGN - Design Factory Global Network",
+    description: `DFGN.org is the official website of the Design Factory Global Network — a global innovation community initiated by Aalto University in Finland, connecting Design Factories from 25 countries around the world.
 
-The redesigned website features:
+I delivered a complete design revamp of the website, focused on pixel-precise Figma-to-code implementation and rich front-end animation and interaction design.
+
+✨ Key Features:
 
 Global Network Overview – Showcasing partner institutions and their activities.
-Events & Training – A central hub for upcoming events, workshops, and training opportunities.
-Insights – A space for knowledge-sharing, where members can learn from each other through shared content and best practices.
-Member Contributions – A feature allowing members to upload and display their own creative work and innovations.
-🔧 My Role:
-As a Fullstack Developer, I was responsible for both frontend and backend development:
+Interactive Member Map & Directory – Visualising and presenting member information geographically.
+Events & Training – A central hub for upcoming events, workshops and training opportunities.
+Insights – A space for knowledge-sharing, where members learn from each other through shared content and best practices.
+Member Contributions – Members can upload and display their own creative work and innovations.
 
-Frontend: Built using Bootstrap, JavaScript, and GSAP to deliver smooth, modern animations and a responsive layout.
-Backend: Powered by WordPress CMS for flexible content management, enabling the DFGN team to easily manage updates, events, and member content.
-This project focused on delivering a modern, dynamic, and user-friendly platform that reflects the collaborative and innovative spirit of the global DFGN community.`,
+🔧 My Role:
+As the Fullstack Developer, I was responsible for both frontend and backend:
+
+Frontend: Built with Next.js, with GSAP and Framer Motion driving scroll-based and interactive animations, implemented pixel-precisely from Figma.
+Backend: WordPress as a headless CMS/API with MySQL, enabling the DFGN team to easily manage updates, events and member content.
+
+This project delivers a modern, dynamic and user-friendly platform that reflects the collaborative and innovative spirit of the global DFGN community.`,
     image: "/images/dfgn.png",
     tagline: "A home on the web for Design Factories across 25 countries.",
     role: "Fullstack Developer",
-    stack: ["WordPress", "GSAP", "Bootstrap", "JavaScript"],
-    featured: true,
+    stack: ["Next.js", "WordPress (headless)", "MySQL", "GSAP", "Framer Motion"],
     category: "Web Development",
     size: "large",
     link: "https://dfgn.org/",

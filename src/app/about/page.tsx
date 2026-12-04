@@ -11,12 +11,13 @@ import { RevealText, ScrollRevealParagraph } from "@/components/RevealText";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const skillGroups = [
-  { title: "Frontend", items: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Bootstrap", "GSAP", "HTML"] },
-  { title: "Backend", items: ["Laravel", "CodeIgniter", "Node.js", "Express", "Strapi", "PHP", "REST API"] },
-  { title: "Database", items: ["MySQL", "PostgreSQL", "MongoDB", "Firebase"] },
+  { title: "Frontend", items: ["React.js", "Next.js (App Router)", "TypeScript", "JavaScript", "Tailwind CSS v4", "Bootstrap", "Framer Motion", "GSAP", "HTML5", "CSS3"] },
+  { title: "Backend", items: ["Node.js", "Express", "Laravel", "CodeIgniter", "PHP", "REST APIs", "Strapi v5 (Headless CMS)"] },
+  { title: "Database", items: ["MySQL", "PostgreSQL", "MongoDB", "Firebase", "Schema design", "Query optimisation"] },
+  { title: "Auth", items: ["JWT", "Session-based auth", "Google OAuth", "Strapi built-in auth"] },
   { title: "Payment Gateways", items: ["Midtrans", "Xendit", "Doku", "YODU"] },
-  { title: "CMS, SEO & Maps", items: ["WordPress", "Yoast SEO", "Leaflet.js"] },
-  { title: "Deploy & Tools", items: ["Docker", "Vercel", "Nginx", "cPanel / VPS", "Git", "Figma"] },
+  { title: "DevOps", items: ["Git", "Docker", "CI/CD basics", "Nginx", "cPanel / VPS", "Vercel", "ISR / SSG / SSR (Next.js)"] },
+  { title: "Tooling & CMS", items: ["Figma → Code", "WordPress", "Moodle LMS", "Yoast SEO", "Leaflet.js / GeoJSON"] },
 ];
 
 const services = [
