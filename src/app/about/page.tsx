@@ -74,7 +74,7 @@ export default function AboutPage() {
             </motion.p>
           </div>
           <motion.a
-            href="/images/CV.Rifan.2025.pdf"
+            href="/cv/CV_Rifan_Ahmad_Syauri_26.pdf"
             download
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

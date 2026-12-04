@@ -300,7 +300,7 @@ function Closing() {
           About me
           <ArrowUpRight size={18} className="transition-transform group-hover:rotate-45" />
         </Link>
-        <a href="/images/CV.Rifan.2025.pdf" download className="rounded-full border border-ink/20 px-8 py-4 transition-colors hover:border-ink hover:bg-ink hover:text-paper">
+        <a href="/cv/CV_Rifan_Ahmad_Syauri_26.pdf" download className="rounded-full border border-ink/20 px-8 py-4 transition-colors hover:border-ink hover:bg-ink hover:text-paper">
           Download CV
         </a>
       </motion.div>

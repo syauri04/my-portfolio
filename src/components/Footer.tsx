@@ -9,7 +9,7 @@ import { RevealText } from "./RevealText";
 const links = [
   { href: "/#work", label: "The Work" },
   { href: "/about", label: "About Me" },
-  { href: "/images/CV.Rifan.2025.pdf", label: "Download CV" },
+  { href: "/cv/CV_Rifan_Ahmad_Syauri_26.pdf", label: "Download CV" },
 ];
 
 export default function Footer() {
@@ -30,9 +30,15 @@ export default function Footer() {
           <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm uppercase tracking-[0.15em] text-paper/70">
             {links.map((l) => (
               <li key={l.label}>
-                <Link href={l.href} className="transition-colors hover:text-paper">
-                  {l.label}
-                </Link>
+                {l.href.endsWith(".pdf") ? (
+                  <a href={l.href} download className="transition-colors hover:text-paper">
+                    {l.label}
+                  </a>
+                ) : (
+                  <Link href={l.href} className="transition-colors hover:text-paper">
+                    {l.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
